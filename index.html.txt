@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Әбдірасул &amp; Мадина — Үйлену тойына шақыру</title>
+  <meta name="description" content="23 қаңтар 2027, 12:00 — Ақтау қаласы, Grand Aktau Hall. Той иелері: Жақсылық – (Сәуле), Наурыз – Айнұр." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #fbf8f2;
+      --pearl: #f3ece0;
+      --gold: #c49b4e;
+      --gold-deep: #6b4b16;
+      --ink: #241913;
+      --muted: #4f3d30;
+      --border: rgba(196, 155, 78, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Бөлімдердің жұмсақ ауысу анимациясы */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Нәзік каллиграфиялық есімдер */
+    .names-delicate {
+      font-family: 'Bad Script', cursive;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 7vw, 4.4rem);
+      line-height: 1.22;
+      color: var(--gold-deep);
+      -webkit-text-stroke: 0.25px currentColor;
+    }
+    .names-delicate .amp {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.54em;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    .wrap { max-width: 900px; margin: 0 auto; padding: 56px 20px; }
+    .card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 24px;
+      box-shadow: 0 14px 40px rgba(36, 25, 19, 0.05);
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    p { color: var(--muted); }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #b88e42, #d4b26a);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(184, 142, 66, 0.3); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+
+    /* Қаңтар 2027 күнтізбесі */
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      max-width: 420px;
+      margin: 20px auto 0;
+      text-align: center;
+    }
+    .cal-head { font-size: 0.75rem; color: var(--gold-deep); font-weight: 700; padding: 6px 0; }
+    .cal-day { padding: 10px 0; border-radius: 10px; background: var(--pearl); color: var(--ink); font-size: 0.9rem; }
+    .cal-day.empty { background: transparent; }
+    .cal-day.wedding-day {
+      background: linear-gradient(135deg, #b88e42, #e2c583);
+      color: #fff;
+      font-weight: 700;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(196, 155, 78, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(196, 155, 78, 0); }
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 460px;
+      margin: 24px auto 0;
+      text-align: center;
+    }
+    .cd-box { background: var(--pearl); border: 1px solid var(--border); border-radius: 14px; padding: 14px 8px; }
+    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--gold-deep); }
+    .cd-lbl { font-size: 0.75rem; color: var(--muted); }
+
+    /* RSVP */
+    .rsvp-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .choice-btn {
+      padding: 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-btn.active { border-color: var(--gold-deep); background: #f8f1e3; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    /* Төменгі музыка панелі */
+    .music-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      width: min(94vw, 640px);
+      background: rgba(255, 253, 249, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 34px rgba(36, 25, 19, 0.14);
+    }
+    .music-meta { flex: 1; min-width: 0; }
+    .music-title { font-size: 0.82rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-status { font-size: 0.72rem; color: var(--gold-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Админ модаль */
+    #admin-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(36, 25, 19, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    #admin-modal.open { display: flex; }
+    .admin-box {
+      background: #fffdf9;
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 86vh;
+      overflow: auto;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="wrap reveal" style="padding-top: 72px; text-align: center;">
+      <div class="card">
+        <div class="eyebrow">Құрметті қонақтар!</div>
+        <h1 class="names-delicate">
+          Әбдірасул
+          <span class="amp">&amp;</span>
+          Мадина
+        </h1>
+        <p style="max-width: 600px; margin: 16px auto 0;">
+          Сіздерді балаларымыздың үйлену тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+        </p>
+        <div class="grid-2">
+          <div class="card" style="padding: 18px;">
+            <div class="eyebrow">Той күні мен уақыты</div>
+            <strong>23.01.2027 · 12:00</strong>
+          </div>
+          <div class="card" style="padding: 18px;">
+            <div class="eyebrow">Өтетін орны</div>
+            <strong>Ақтау қаласы, «Grand Aktau Hall»</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="text-align: center;">
+      <div class="card">
+        <div class="eyebrow">Той иелері</div>
+        <h2>Құдалар — ақ батамен</h2>
+        <div class="grid-2">
+          <div class="card" style="padding: 20px;"><strong>Жақсылық – (Сәуле)</strong></div>
+          <div class="card" style="padding: 20px;"><strong>Наурыз – Айнұр</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="text-align: center;">
+      <div class="card">
+        <div class="eyebrow">23.01.2027</div>
+        <h2>Қаңтар 2027 күнтізбесі</h2>
+        <div class="calendar" id="calendar"></div>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="cd-d">0</div><div class="cd-lbl">Күн</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-h">0</div><div class="cd-lbl">Сағат</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-m">0</div><div class="cd-lbl">Минут</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-s">0</div><div class="cd-lbl">Секунд</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="text-align: center;">
+      <div class="card">
+        <div class="eyebrow">Той өтетін орын</div>
+        <h2>Grand Aktau Hall</h2>
+        <p style="margin-bottom: 20px;">Ақтау қаласы</p>
+        <a class="btn-gold" target="_blank" rel="noopener noreferrer"
+           href="https://2gis.kz/aktau/geo/70000001083277310?inv_by=154bd05a833a42578f78cd2b143b040e&amp;inv_ts=1798620669">
+          Картадан көру
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap reveal">
+      <div class="card">
+        <div class="eyebrow" style="text-align: center;">RSVP</div>
+        <h2 style="text-align: center;">Тойымызға келесіз бе?</h2>
+        <form id="rsvp-form">
+          <div class="rsvp-choices">
+            <button type="button" class="choice-btn active" data-val="Келемін">❤️ Иә, әрине келемін!</button>
+            <button type="button" class="choice-btn" data-val="Келе алмаймын">🤍 Өкінішке орай, келе алмаймын</button>
+          </div>
+          <input type="text" id="guest-name" placeholder="Аты-жөніңіз" required />
+          <input type="number" id="guest-count" min="1" max="50" value="2" placeholder="Қонақ саны" required />
+          <textarea id="guest-msg" rows="3" placeholder="Қосымша тілек немесе хабарлама"></textarea>
+          <button type="submit" class="btn-gold" style="width: 100%;">Жауабымды жіберу</button>
+        </form>
+        <p id="rsvp-status" style="margin-top: 12px; text-align: center; font-weight: 600;"></p>
+        <div style="text-align: center; margin-top: 20px;">
+          <button type="button" id="open-admin" style="background: none; border: none; color: var(--gold-deep); text-decoration: underline; cursor: pointer;">
+            Админ панель
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="text-align: center; padding-bottom: 120px;">
+      <p style="max-width: 580px; margin: 0 auto 14px;">
+        Сіздердің қуанышымызға ортақ болып, ақ тілектеріңізбен келулеріңіз біз үшін үлкен бақыт!
+      </p>
+      <p>Ізгі ниетпен,</p>
+      <div class="names-delicate" style="font-size: clamp(2rem, 5vw, 3.1rem);">Әбдірасул &amp; Мадина</div>
+    </section>
+  </main>
+
+  <div class="music-bar">
+    <button type="button" class="btn-gold" id="music-btn" style="padding: 10px 16px; font-size: 0.78rem;">♫ Әуенді қосу</button>
+    <div class="music-meta">
+      <div class="music-title">«Махаббат жыры» — Нұржан Керменбаев</div>
+      <div class="music-status" id="music-status">Дайын (./mahabbat-jyry.mp3)</div>
+    </div>
+    <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" aria-label="Дыбыс деңгейі" style="width: 72px; margin: 0;" />
+    <label class="btn-gold" style="padding: 8px 12px; font-size: 0.72rem;">
+      MP3
+      <input type="file" id="audio-file" accept="audio/*" hidden />
+    </label>
+    <audio id="player" src="./mahabbat-jyry.mp3" loop preload="metadata"></audio>
+  </div>
+
+  <div id="admin-modal">
+    <div class="admin-box">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Админ панель</h3>
+        <button type="button" id="close-admin" class="btn-gold" style="padding: 6px 14px;">Жабу</button>
+      </div>
+      <div id="admin-auth" style="margin-top: 14px;">
+        <input type="email" id="admin-email" placeholder="Supabase Admin Email (бұлтты оқу үшін)" />
+        <input type="password" id="admin-pass" placeholder="Пароль" />
+        <button type="button" id="admin-login" class="btn-gold">Кіру</button>
+      </div>
+      <div id="admin-content" style="display: none; margin-top: 14px;">
+        <div id="admin-summary" style="font-weight: 600;"></div>
+        <table>
+          <thead><tr><th>Аты-жөні</th><th>Күйі</th><th>Саны</th><th>Тілек</th><th>Уақыты</th></tr></thead>
+          <tbody id="admin-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Өз Supabase деректеріңізді толтырыңыз
+    const SUPABASE_URL = '';
+    const SUPABASE_ANON_KEY = '';
+    const FALLBACK_ADMIN_PASS = 'aktau2027';
+
+    // Бөлімдерді скроллмен әдемі ашу
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // Қаңтар 2027 күнтізбесі (2027-01-01 = Жұма)
+    const cal = document.getElementById('calendar');
+    ['Дс','Сс','Ср','Бс','Жм','Сб','Жк'].forEach((d) => {
+      const el = document.createElement('div');
+      el.className = 'cal-head';
+      el.textContent = d;
+      cal.appendChild(el);
+    });
+    for (let i = 0; i < 4; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      cal.appendChild(empty);
+    }
+    for (let day = 1; day <= 31; day++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day' + (day === 23 ? ' wedding-day' : '');
+      el.textContent = day === 23 ? '💛 ' + day : String(day);
+      cal.appendChild(el);
+    }
+
+    // Кері санақ (2027-01-23 12:00 +05:00)
+    const target = new Date('2027-01-23T12:00:00+05:00').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-d').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cd-h').textContent = Math.floor(diff / 3600000) % 24;
+      document.getElementById('cd-m').textContent = Math.floor(diff / 60000) % 60;
+      document.getElementById('cd-s').textContent = Math.floor(diff / 1000) % 60;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Музыка (жалған ойнату жоқ)
+    const player = document.getElementById('player');
+    const musicBtn = document.getElementById('music-btn');
+    const musicStatus = document.getElementById('music-status');
+    const volume = document.getElementById('volume');
+    player.volume = Number(volume.value);
+
+    volume.addEventListener('input', () => { player.volume = Number(volume.value); });
+    document.getElementById('audio-file').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      player.src = URL.createObjectURL(file);
+      try {
+        await player.play();
+        musicBtn.textContent = '❚❚ Кідірту';
+        musicStatus.textContent = 'Ойнап тұр: ' + file.name;
+      } catch {
+        musicStatus.textContent = 'Файлды ойнату мүмкін болмады';
+      }
+    });
+    musicBtn.addEventListener('click', async () => {
+      if (!player.paused) {
+        player.pause();
+        musicBtn.textContent = '♫ Әуенді қосу';
+        musicStatus.textContent = 'Кідіртілді';
+        return;
+      }
+      try {
+        await player.play();
+        musicBtn.textContent = '❚❚ Кідірту';
+        musicStatus.textContent = 'Ойнап тұр';
+      } catch {
+        musicBtn.textContent = '♫ Әуенді қосу';
+        musicStatus.textContent = './mahabbat-jyry.mp3 табылмады — MP3 таңдаңыз';
+      }
+    });
+
+    // RSVP сақтау (Supabase бапталса бұлтқа, әйтпесе локаль резервке)
+    let attendance = 'Келемін';
+    let adminToken = '';
+    const LOCAL_KEY = 'wedding_rsvps_abdirasul_madina';
+
+    document.querySelectorAll('.choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        attendance = btn.dataset.val;
+      });
+    });
+
+    async function insertRsvp(row) {
+      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/wedding_rsvps`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(row)
+        });
+        if (!res.ok) throw new Error('Supabase insert failed');
+        return;
+      }
+      const list = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
+      list.unshift({ ...row, created_at: new Date().toLocaleString('kk-KZ') });
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+    }
+
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const row = {
+        guest_name: document.getElementById('guest-name').value.trim(),
+        attendance,
+        guest_count: Number(document.getElementById('guest-count').value || 1),
+        message: document.getElementById('guest-msg').value.trim() || null
+      };
+      if (!row.guest_name) return;
+      try {
+        await insertRsvp(row);
+        document.getElementById('rsvp-status').textContent = 'Рақмет! Жауабыңыз сақталды.';
+        e.target.reset();
+        document.getElementById('guest-count').value = '2';
+      } catch {
+        document.getElementById('rsvp-status').textContent = 'Сақтау кезінде қате шықты. Supabase баптауын тексеріңіз.';
+      }
+    });
+
+    // Админ панель
+    const adminModal = document.getElementById('admin-modal');
+    document.getElementById('open-admin').addEventListener('click', () => adminModal.classList.add('open'));
+    document.getElementById('close-admin').addEventListener('click', () => adminModal.classList.remove('open'));
+
+    async function fetchRsvps() {
+      if (SUPABASE_URL && SUPABASE_ANON_KEY && adminToken) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/wedding_rsvps?select=*&order=created_at.desc`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${adminToken}`
+          }
+        });
+        if (!res.ok) throw new Error('Supabase select failed');
+        return await res.json();
+      }
+      return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
+    }
+
+    document.getElementById('admin-login').addEventListener('click', async () => {
+      const email = document.getElementById('admin-email').value.trim();
+      const pass = document.getElementById('admin-pass').value;
+
+      if (SUPABASE_URL && SUPABASE_ANON_KEY && email) {
+        const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ email, password: pass })
+        });
+        if (!authRes.ok) { alert('Supabase логин немесе пароль қате'); return; }
+        const authData = await authRes.json();
+        adminToken = authData.access_token;
+      } else if (pass !== FALLBACK_ADMIN_PASS) {
+        alert('Пароль қате');
+        return;
+      }
+
+      const rows = await fetchRsvps();
+      const yesCount = rows.filter((r) => r.attendance === 'Келемін').reduce((s, r) => s + Number(r.guest_count || 1), 0);
+      const noCount = rows.filter((r) => r.attendance !== 'Келемін').length;
+      document.getElementById('admin-auth').style.display = 'none';
+      document.getElementById('admin-content').style.display = 'block';
+      document.getElementById('admin-summary').textContent =
+        `Жауаптар: ${rows.length} · Келетін қонақ саны: ${yesCount} · Келе алмайтындар: ${noCount}`;
+      document.getElementById('admin-rows').innerHTML = rows.map((r) =>
+        `<tr><td>${r.guest_name}</td><td>${r.attendance}</td><td>${r.guest_count}</td><td>${r.message || ''}</td><td>${r.created_at || ''}</td></tr>`
+      ).join('');
+    });
+  </script>
+</body>
+</html>
